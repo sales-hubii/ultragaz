@@ -358,6 +358,8 @@ body{
   margin-left: 6px;
 }
 
+.revendas-frame{ border:1px solid var(--line); border-radius: var(--radius); overflow:hidden; background:var(--card); }
+.revendas-frame iframe{ display:block; width:100%; height: calc(100vh - 190px); min-height: 680px; border:0; }
 .tab-panel{ display:none; animation: fade 0.25s ease; }
 .tab-panel.active{ display:block; }
 @keyframes fade{ from{ opacity:0; transform: translateY(4px);} to{ opacity:1; transform:none; } }
@@ -1168,6 +1170,7 @@ body:not(.on-tarefas) .sync-pill{ display:none; }
     <button class="tab-btn active" data-tab="escopo">Overview</button>
     <button class="tab-btn" data-tab="bp">Business Plan</button>
     <button class="tab-btn" data-tab="resultados">Resultados</button>
+    <button class="tab-btn" data-tab="revendas">Revendas</button>
     <button class="tab-btn" data-tab="tarefas">Tarefas <span class="tab-count" id="tabCount">…</span></button>
   </div>
 
@@ -1679,6 +1682,13 @@ body:not(.on-tarefas) .sync-pill{ display:none; }
 
   </div>
 
+  <!-- REVENDAS (mapa de hubs e revendas no raio — Grande SP; página isolada em revendas.html) -->
+  <div class="tab-panel" id="panel-revendas">
+    <div class="revendas-frame">
+      <iframe id="revendasFrame" data-src="revendas.html" title="Hubs e revendas no raio · Grande SP" loading="lazy"></iframe>
+    </div>
+  </div>
+
   <!-- TAREFAS -->
   <div class="tab-panel" id="panel-tarefas">
     <div class="tasks-head">
@@ -1790,6 +1800,10 @@ body:not(.on-tarefas) .sync-pill{ display:none; }
       panels.forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
       document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+      if(btn.dataset.tab === 'revendas'){
+        const fr = document.getElementById('revendasFrame');
+        if(fr && !fr.getAttribute('src')) fr.setAttribute('src', fr.dataset.src);
+      }
     });
   });
 
