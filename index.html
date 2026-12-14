@@ -1171,6 +1171,7 @@ body:not(.on-tarefas) .sync-pill{ display:none; }
     <button class="tab-btn" data-tab="bp">Business Plan</button>
     <button class="tab-btn" data-tab="resultados">Resultados</button>
     <button class="tab-btn" data-tab="revendas">Revendas</button>
+    <button class="tab-btn" data-tab="gtm">GTM iFood</button>
     <button class="tab-btn" data-tab="tarefas">Tarefas <span class="tab-count" id="tabCount">…</span></button>
   </div>
 
@@ -1689,6 +1690,13 @@ body:not(.on-tarefas) .sync-pill{ display:none; }
     </div>
   </div>
 
+  <!-- GTM IFOOD -->
+  <div class="tab-panel" id="panel-gtm">
+    <div class="revendas-frame">
+      <iframe id="gtmFrame" data-src="gtm-ifood.html" title="GTM iFood · Lojas e price zones" loading="lazy"></iframe>
+    </div>
+  </div>
+
   <!-- TAREFAS -->
   <div class="tab-panel" id="panel-tarefas">
     <div class="tasks-head">
@@ -1800,8 +1808,8 @@ body:not(.on-tarefas) .sync-pill{ display:none; }
       panels.forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
       document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
-      if(btn.dataset.tab === 'revendas'){
-        const fr = document.getElementById('revendasFrame');
+      if(btn.dataset.tab === 'revendas' || btn.dataset.tab === 'gtm'){
+        const fr = document.getElementById(btn.dataset.tab === 'gtm' ? 'gtmFrame' : 'revendasFrame');
         if(fr && !fr.getAttribute('src')) fr.setAttribute('src', fr.dataset.src);
       }
     });
