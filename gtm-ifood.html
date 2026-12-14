@@ -82,6 +82,7 @@ input[type=search],select{width:100%;background:var(--card);border:1px solid var
 #map{position:absolute;inset:0;background:#eef0f4}
 #tbl{position:absolute;inset:0;overflow:auto;background:#fff;display:none}
 .leaflet-container{font-family:"Onest",system-ui,sans-serif}
+.leaflet-tile-pane{filter:grayscale(.9) contrast(.92) brightness(1.06)}
 
 .legend{position:absolute;left:12px;bottom:26px;z-index:500;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:12px;max-width:260px}
 .legend b{display:block;font-size:11px;font:600 11px "IBM Plex Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
@@ -235,7 +236,7 @@ const state={reg:null,status:'all',cid:'',q:'',color:'status',sel:null,view:'map
 
 /* ---------- mapa ---------- */
 const map=L.map('map',{zoomControl:true,minZoom:4,zoomSnap:.5});
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap &copy; CARTO',subdomains:'abcd',maxZoom:19}).addTo(map);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',maxZoom:19}).addTo(map);
 const gTerr=L.layerGroup().addTo(map), gPins=L.layerGroup().addTo(map);
 const toLL=poly=>poly.map(p=>p.map(r=>r.map(c=>[c[1],c[0]])));
 const bySize=[...STORES].sort((a,b)=>b.area-a.area);
