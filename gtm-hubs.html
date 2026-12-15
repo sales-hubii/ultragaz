@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GTM iFood · Lojas e price zones</title>
+<title>GTM HUBS · Lojas e price zones</title>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <style>
@@ -151,9 +151,9 @@ details.notes td{padding:3px 6px;white-space:normal}
 <div class="app">
   <aside class="side" aria-label="Filtros e lista de lojas">
     <div class="side-scroll">
-      <div class="eyebrow">GTM iFood · Ultragaz</div>
+      <div class="eyebrow">GTM HUBS · Ultragaz</div>
       <h1>Lojas e price zones</h1>
-      <p class="sub">Cada loja iFood atende um território formado por price zones de revendas. Filtre por região, status ou cidade e clique para ver o detalhe.</p>
+      <p class="sub">Cada loja atende um território formado por price zones de revendas. Filtre por região, status ou cidade e clique para ver o detalhe.</p>
       <div class="kpis" id="kpis"></div>
 
       <div class="lbl-h">Região <button id="clearReg" type="button" hidden>limpar</button></div>
@@ -397,7 +397,7 @@ function csv(){
   const q=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';
   const rows=F.map(s=>[s.id,s.aberta?'Já aberta':'Nova',s.reg,s.cid,s.bai,s.cep,s.end,s.uf,s.nz,s.zones.map(z=>z[0]).join(' '),String(s.area).replace('.',','),s.rev,s.obs].map(q).join(';'));
   const blob=new Blob(['﻿'+H.join(';')+'\n'+rows.join('\n')],{type:'text/csv;charset=utf-8'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='gtm-ifood-lojas.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='gtm-hubs-lojas.csv';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 }
 
 /* ---------- eventos ---------- */
@@ -435,7 +435,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state.sel)closeDeta
 /* ---------- notas ---------- */
 (function(){
   const g=STORES,ab=g.filter(s=>s.aberta).length;
-  let h='<div><b>Fonte.</b> Base final de lojas Ultragaz (aba Gestão interna), com '+g.length+' lojas ('+ab+' já abertas e '+(g.length-ab)+' novas para o iFood) e as price zones de cada território (aba Price zones). Os polígonos foram simplificados para carregar rápido: servem para leitura regional, não para medição.</div>'+
+  let h='<div><b>Fonte.</b> Base final de lojas Ultragaz (aba Gestão interna), com '+g.length+' lojas ('+ab+' já abertas e '+(g.length-ab)+' novas do GTM HUBS) e as price zones de cada território (aba Price zones). Os polígonos foram simplificados para carregar rápido: servem para leitura regional, não para medição.</div>'+
    '<div><b>Territórios.</b> Cada loja cobre a união das price zones das revendas atribuídas a ela. Onde duas zonas se sobrepõem, a de maior prioridade fica inteira e a outra é recortada ("% mantida"). Zonas totalmente cobertas por outra foram descartadas.</div>'+
    '<div><b>Pinos.</b> A base não traz latitude e longitude do endereço. O pino é o ponto central do território.</div>';
   if(typeof NOSTORE!=='undefined'&&NOSTORE.length){
